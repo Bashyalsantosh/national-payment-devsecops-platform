@@ -5,16 +5,13 @@ from app.api.payments import router as payment_router
 app = FastAPI(
     title="National Payment DevSecOps Platform",
     description="Educational payment API with security-first development",
-    version="1.0.0"
+    version="1.0.0",
 )
 
 
 @app.get("/")
 def root():
-    return {
-        "message": "National Payment API",
-        "version": "1.0.0"
-    }
+    return {"message": "National Payment API", "version": "1.0.0"}
 
 
 @app.get("/health")

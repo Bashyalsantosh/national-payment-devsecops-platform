@@ -23,8 +23,8 @@ def test_create_payment():
             "sender_id": "CUSTOMER001",
             "receiver_id": "MERCHANT001",
             "amount": "1500.00",
-            "currency": "NPR"
-        }
+            "currency": "NPR",
+        },
     )
 
     assert response.status_code == 201
@@ -38,8 +38,8 @@ def test_reject_same_sender_receiver():
             "sender_id": "CUSTOMER001",
             "receiver_id": "CUSTOMER001",
             "amount": "500",
-            "currency": "NPR"
-        }
+            "currency": "NPR",
+        },
     )
 
     assert response.status_code == 400
@@ -52,8 +52,8 @@ def test_reject_negative_amount():
             "sender_id": "CUSTOMER001",
             "receiver_id": "MERCHANT001",
             "amount": "-500",
-            "currency": "NPR"
-        }
+            "currency": "NPR",
+        },
     )
 
     assert response.status_code == 422
