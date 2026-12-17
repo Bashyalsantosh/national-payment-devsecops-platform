@@ -1,10 +1,8 @@
 from fastapi import APIRouter, HTTPException
 
 from app.schemas.payment import PaymentRequest, PaymentResponse
-from app.services.payment_service import (
-    create_payment as process_payment,
-    get_payment as find_payment
-)
+from app.services.payment_service import create_payment as process_payment
+from app.services.payment_service import get_payment as find_payment
 
 router = APIRouter(prefix="/payments", tags=["Payments"])
 

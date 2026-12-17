@@ -1,9 +1,8 @@
+from datetime import UTC, datetime
 from uuid import uuid4
-from datetime import datetime, timezone
 
 from app.models.payment import PaymentStatus
 from app.schemas.payment import PaymentRequest, PaymentResponse
-
 
 # Temporary in-memory storage.
 # PostgreSQL will replace this in a later phase.
@@ -26,7 +25,7 @@ def create_payment(payment: PaymentRequest) -> PaymentResponse:
         amount=payment.amount,
         currency=payment.currency,
         status=PaymentStatus.PENDING,
-        created_at=datetime.now(timezone.utc)
+        created_at=datetime.now(UTC)
     )
 
     payments[transaction_id] = response
