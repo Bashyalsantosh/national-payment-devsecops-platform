@@ -12,9 +12,7 @@ payments: dict[str, PaymentResponse] = {}
 def create_payment(payment: PaymentRequest) -> PaymentResponse:
 
     if payment.sender_id == payment.receiver_id:
-        raise ValueError(
-            "Sender and receiver cannot be identical"
-        )
+        raise ValueError("Sender and receiver cannot be identical")
 
     transaction_id = str(uuid4())
 
@@ -25,7 +23,7 @@ def create_payment(payment: PaymentRequest) -> PaymentResponse:
         amount=payment.amount,
         currency=payment.currency,
         status=PaymentStatus.PENDING,
-        created_at=datetime.now(UTC)
+        created_at=datetime.now(UTC),
     )
 
     payments[transaction_id] = response
