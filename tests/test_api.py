@@ -66,8 +66,8 @@ def test_reject_zero_amount():
             "sender_id": "CUSTOMER001",
             "receiver_id": "MERCHANT001",
             "amount": "0",
-            "currency": "NPR"
-        }
+            "currency": "NPR",
+        },
     )
     assert response.status_code == 422
 
@@ -79,8 +79,8 @@ def test_reject_unsupported_currency():
             "sender_id": "CUSTOMER001",
             "receiver_id": "MERCHANT001",
             "amount": "500",
-            "currency": "USD"
-        }
+            "currency": "USD",
+        },
     )
     assert response.status_code == 422
 
@@ -92,8 +92,8 @@ def test_reject_excess_decimal_places():
             "sender_id": "CUSTOMER001",
             "receiver_id": "MERCHANT001",
             "amount": "100.123",
-            "currency": "NPR"
-        }
+            "currency": "NPR",
+        },
     )
     assert response.status_code == 422
 
@@ -106,8 +106,8 @@ def test_reject_extra_request_fields():
             "receiver_id": "MERCHANT001",
             "amount": "500",
             "currency": "NPR",
-            "admin": True
-        }
+            "admin": True,
+        },
     )
     assert response.status_code == 422
 
@@ -119,7 +119,7 @@ def test_reject_blank_sender_id():
             "sender_id": "   ",
             "receiver_id": "MERCHANT001",
             "amount": "500",
-            "currency": "NPR"
-        }
+            "currency": "NPR",
+        },
     )
     assert response.status_code == 422
