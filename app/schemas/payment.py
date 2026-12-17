@@ -7,28 +7,12 @@ from app.models.payment import PaymentStatus
 
 
 class PaymentRequest(BaseModel):
-    model_config = ConfigDict(
-        extra="forbid",
-        str_strip_whitespace=True
-    )
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
 
-    sender_id: str = Field(
-        min_length=3,
-        max_length=50
-    )
-    receiver_id: str = Field(
-        min_length=3,
-        max_length=50
-    )
-    amount: Decimal = Field(
-        gt=0,
-        max_digits=12,
-        decimal_places=2
-    )
-    currency: str = Field(
-        default="NPR",
-        pattern=r"^NPR$"
-    )
+    sender_id: str = Field(min_length=3, max_length=50)
+    receiver_id: str = Field(min_length=3, max_length=50)
+    amount: Decimal = Field(gt=0, max_digits=12, decimal_places=2)
+    currency: str = Field(default="NPR", pattern=r"^NPR$")
 
 
 class PaymentResponse(BaseModel):
